@@ -7,7 +7,7 @@ The factory implements 3 different strategies (or modes) to manage instances:
 * THREADLOCAL_SINGLETON mode allows a single managed instance of WebDriver to exist for each thread;
 * UNRESTRICTED mode allows to create arbitrary instances without restrictions.
 
-1) The simplest use case:
+**1) The simplest use case:**
 
 ```
 Capabilities firefox= DesiredCapabilities.firefox();
@@ -19,7 +19,7 @@ driver.get("http://seleniumhq.org/");
 WebDriverFactory.dismiss(driver);
 ```
 
-2) If one requests a new driver with the same capabilities the existing instance should be reused (if it was not dismissed):
+**2) If one requests a new driver with the same capabilities** the existing instance should be reused (if it was not dismissed):
 
 ```
 Capabilities firefox= DesiredCapabilities.firefox();
@@ -39,7 +39,7 @@ WebDriverFactory.dismiss(driver);
 
 Additionaly, the factory checks availability of the browser (calls getCurrentUrl) before returning the instance to the client. If the browser is not available a new WebDriver instance should be created (and a new browser should be started) instead of the broken one.
 
-3) If one requests a new driver with different capabilities a new WebDriver instance should be created. 
+**3) If one requests a new driver with different capabilities** a new WebDriver instance should be created. 
 
 What happens to the previous instances depends on the factory mode:
 * in SINGLETON mode the previous managed instance of the driver should be destroyed,
@@ -71,3 +71,4 @@ public void stopAllDrivers() {
 }
 ```
 
+There are [[several samples|https://github.com/barancev/webdriver-extensions/tree/master/webdriver-factory/src/main/java/ru/stqa/selenium/factory/samples]] that show how to use WebDriverFactory with test frameworks JUnit and TestNG.
