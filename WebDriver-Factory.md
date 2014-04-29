@@ -20,7 +20,7 @@ The factory implements 3 different strategies (or modes) to manage instances:
 **1) The simplest use case:**
 
 ```
-Capabilities firefox= DesiredCapabilities.firefox();
+Capabilities firefox = DesiredCapabilities.firefox();
 // create a new managed instance
 WebDriver driver = WebDriverFactory.getDriver(firefox);
 // do something with the driver
@@ -32,7 +32,7 @@ WebDriverFactory.dismiss(driver);
 **2) If one requests a new driver with the same capabilities** the existing instance should be reused (if it was not dismissed):
 
 ```
-Capabilities firefox= DesiredCapabilities.firefox();
+Capabilities firefox = DesiredCapabilities.firefox();
 // create a new managed instance
 WebDriver driver = WebDriverFactory.getDriver(firefox);
 // do something with the driver
@@ -61,7 +61,7 @@ One should not care about destroying each single WebDriver instance in each sing
 ```
 @Test
 public void testSomething() {
-  Capabilities firefox= DesiredCapabilities.firefox();
+  Capabilities firefox = DesiredCapabilities.firefox();
   WebDriver driver = WebDriverFactory.getDriver(firefox);
   // do something with the driver
   driver.get("http://seleniumhq.org/");
