@@ -10,7 +10,7 @@ To use this library in a maven project you have to add a dependency
 </dependency>
 ```
 
-It is curios that the library implements [[Object Pool design pattern|http://sourcemaking.com/design_patterns/object_pool]], but for historical reason it is called "a factory". The instances created by the factory are called "managed instances".
+It is curious that the library implements [[Object Pool design pattern|http://sourcemaking.com/design_patterns/object_pool]], but for historical reason it is called "a factory". The instances created by the factory are called "managed instances".
 
 The factory implements 3 different strategies (or modes) to manage instances:
 * SINGLETON mode allows a single managed instance of WebDriver to exist in any given moment;
