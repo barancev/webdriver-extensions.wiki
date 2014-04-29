@@ -1,5 +1,15 @@
 This library provides an utility to manage WebDriver instances. It helps to create, reuse and dismiss WebDriver instances.
 
+To use this library in a maven project yo uhave to add a dependency
+
+```
+<dependency>
+    <groupId>ru.stqa.selenium</groupId>
+    <artifactId>webdriver-factory</artifactId>
+    <version>1.1.41</version>
+</dependency>
+```
+
 It is curios that the library implements [[Object Pool design pattern|http://sourcemaking.com/design_patterns/object_pool]], but for historical reason it is called "a factory". The instances created by the factory are called "managed instances".
 
 The factory implements 3 different strategies (or modes) to manage instances:
