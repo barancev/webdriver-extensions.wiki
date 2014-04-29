@@ -4,7 +4,7 @@ It is curios that the library implements [[Object Pool design pattern|http://sou
 
 The factory implements 3 different strategies (or modes) to manage instances:
 * SINGLETON mode allows a single managed instance of WebDriver to exist in any given moment;
-* THREADLOCAL_SINGLETON mode allows a single managed instance of WebDriver to exist for each thread;
+* THREADLOCAL_SINGLETON mode (the default one) allows a single managed instance of WebDriver to exist for each thread;
 * UNRESTRICTED mode allows to create arbitrary instances without restrictions.
 
 **1) The simplest use case:**
@@ -72,3 +72,9 @@ public void stopAllDrivers() {
 ```
 
 There are [[several samples|https://github.com/barancev/webdriver-extensions/tree/master/webdriver-factory/src/main/java/ru/stqa/selenium/factory/samples]] that show how to use WebDriverFactory with test frameworks JUnit and TestNG.
+
+4) One can change the factory mode if there are no active managed instances.
+
+```
+WebDriverFactory.setMode(WebDriverFactoryMode.SINGLETON);
+```
