@@ -12,9 +12,10 @@ To use this library in a maven project you have to add a dependency
 
 It is curious that the library implements [[Object Pool design pattern|http://sourcemaking.com/design_patterns/object_pool]], but for historical reason it is called "a factory". The instances created by the factory are called "managed instances".
 
-The factory implements two main strategies (or modes) to manage instances:
+The factory implements three main strategies (or modes) to manage instances:
 * SINGLETON mode allows a single managed instance of WebDriver to exist in any given moment;
-* THREADLOCAL_SINGLETON mode (the default one sinse version 1.2.42) allows a single managed instance of WebDriver to exist for each thread;
+* THREADLOCAL_SINGLETON mode (the default one since version 1.2.42) allows a single managed instance of WebDriver to exist for each thread;
+* UNRESTRICTED mode does not impose any restrictions and creates a new managed instance on each request.
 
 **1) The simplest use case**
 
@@ -28,7 +29,7 @@ driver.get("http://seleniumhq.org/");
 WebDriverFactory.dismissDriver(driver);
 ```
 
-**2) If one requests a new driver with the same capabilities** the existing instance should be reused
+**2) If one requests a new driver with the same capabilities** the existing instance should be reused in SINGLETON and THREADLOCAL_SINGLETON modes:
 
 ```
 Capabilities firefox = DesiredCapabilities.firefox();
@@ -53,8 +54,9 @@ Additionaly, the factory checks availability of the browser (calls getCurrentUrl
 What happens to the previous instances depends on the factory mode:
 * in SINGLETON mode the previous managed instance of the driver should be destroyed,
 * in THREADLOCAL_SINGLETON mode the previous managed instance created in the current thread should be destroyed, managed instances created in other threads should be kept untouched,
+* in UNRESTRICTED mode all running instances are kept untouched.
 
-One should not care about destroying each single WebDriver instance in each single test case, they can be destroyed all at once in the end of the test suite:
+4) One should not care about destroying each single WebDriver instance in each single test case, they can be destroyed all at once in the end of the test suite:
 
 ```
 @Test
@@ -79,10 +81,12 @@ public void stopAllDrivers() {
 }
 ```
 
-There are [[several samples|https://github.com/barancev/webdriver-extensions/tree/master/webdriver-factory/src/main/java/ru/stqa/selenium/factory/samples]] that show how to use WebDriverFactory with test frameworks JUnit and TestNG.
+(Ability to destroy all managed instances at once is probably the only usable feature of UNRESTRICTED mode)
 
-4) One can change the factory mode if there are no active managed instances.
+5) One can change the factory mode if there are no active managed instances.
 
 ```
 WebDriverFactory.setMode(WebDriverFactoryMode.SINGLETON);
 ```
+
+There are [[several samples|https://github.com/barancev/webdriver-extensions/tree/master/webdriver-factory/src/main/java/ru/stqa/selenium/factory/samples]] that show how to use WebDriverFactory with test frameworks JUnit and TestNG.
